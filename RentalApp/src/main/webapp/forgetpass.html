@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reset Password - Bhadasewa</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f8f9ff 0%, #f0f4ff 100%);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Subtle background pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(74, 108, 247, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 85% 30%, rgba(74, 108, 247, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 50% 80%, rgba(74, 108, 247, 0.05) 0%, transparent 20%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+        }
+
+        .navbar .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .logo-text {
+            background: linear-gradient(90deg, #4a6cf7 0%, #7b64ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .navbar .menu {
+            display: flex;
+            gap: 8px;
+        }
+
+        .navbar .menu a {
+            color: #555;
+            text-decoration: none;
+            padding: 10px 22px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 15px;
+            border: 1px solid transparent;
+        }
+
+        .navbar .menu a:hover {
+            background: #f0f4ff;
+            color: #4a6cf7;
+            border: 1px solid rgba(74, 108, 247, 0.2);
+        }
+
+        .navbar .menu a.active {
+            background: #4a6cf7;
+            color: white;
+            box-shadow: 0 4px 12px rgba(74, 108, 247, 0.3);
+        }
+
+        /* Floating circles decoration */
+        .floating-circle {
+            position: fixed;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(74, 108, 247, 0.08), transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .circle-1 {
+            width: 200px;
+            height: 200px;
+            top: 10%;
+            left: 5%;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .circle-2 {
+            width: 150px;
+            height: 150px;
+            bottom: 15%;
+            right: 8%;
+            animation: float 25s infinite ease-in-out reverse;
+        }
+
+        .circle-3 {
+            width: 100px;
+            height: 100px;
+            top: 60%;
+            left: 15%;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+            }
+            33% {
+                transform: translateY(-20px) translateX(10px);
+            }
+            66% {
+                transform: translateY(10px) translateX(-10px);
+            }
+        }
+
+        /* Main container */
+        .main-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: calc(100vh - 80px);
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Form Box */
+        .form-box {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            padding: 50px 45px;
+            border-radius: 20px;
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.08),
+                0 1px 0 rgba(255, 255, 255, 0.5) inset,
+                0 -1px 0 rgba(0, 0, 0, 0.03) inset;
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            animation: fadeInUp 0.6s ease-out;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .form-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #4a6cf7 0%, #7b64ff 100%);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-box h2 {
+            margin-bottom: 8px;
+            color: #1a1a2e;
+            font-size: 32px;
+            font-weight: 700;
+            background: linear-gradient(90deg, #1a1a2e 0%, #4a6cf7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .form-box .subtitle {
+            color: #666;
+            font-size: 15px;
+            margin-bottom: 30px;
+            font-weight: 400;
+            line-height: 1.5;
+        }
+
+        .step-indicator {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .step {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #e1e7ff;
+            transition: all 0.3s ease;
+        }
+
+        .step.active {
+            background: #4a6cf7;
+            transform: scale(1.2);
+        }
+
+        .form-step {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .form-step.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 24px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #444;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 0.3px;
+        }
+
+        .form-box input, .form-box select {
+            width: 100%;
+            padding: 16px 20px;
+            border: 1.5px solid #e1e7ff;
+            border-radius: 12px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            background: #f8faff;
+            color: #333;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
+        }
+
+        .form-box input:focus, .form-box select:focus {
+            outline: none;
+            border-color: #4a6cf7;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(74, 108, 247, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .form-box input::placeholder {
+            color: #a0a7c2;
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 18px;
+            top: 42px;
+            color: #a0a7c2;
+            font-size: 18px;
+        }
+
+        .form-box button {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(90deg, #4a6cf7 0%, #7b64ff 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 700;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(74, 108, 247, 0.3);
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .form-box button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(74, 108, 247, 0.4);
+        }
+
+        .form-box button:active {
+            transform: translateY(0);
+        }
+
+        .form-box button:disabled {
+            background: #a0a7c2;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .form-box p {
+            margin-top: 20px;
+            font-size: 15px;
+            color: #666;
+        }
+
+        .form-box a {
+            color: #4a6cf7;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .form-box a:hover {
+            color: #3a5ce5;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-top: 8px;
+            display: none;
+        }
+
+        .success-message {
+            color: #27ae60;
+            font-size: 14px;
+            margin-top: 8px;
+            display: none;
+        }
+
+        /* Password strength indicator */
+        .password-strength {
+            margin-top: 10px;
+        }
+
+        .strength-bar {
+            height: 6px;
+            background: #e1e7ff;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+
+        .strength-fill {
+            height: 100%;
+            width: 0%;
+            background: #e74c3c;
+            transition: all 0.3s ease;
+        }
+
+        .strength-text {
+            font-size: 12px;
+            color: #666;
+            text-align: left;
+        }
+
+        .strength-fill.weak { width: 33%; background: #e74c3c; }
+        .strength-fill.medium { width: 66%; background: #f39c12; }
+        .strength-fill.strong { width: 100%; background: #27ae60; }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            z-index: 10000;
+            animation: slideIn 0.3s ease-out;
+            display: none;
+        }
+
+        .toast-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .toast-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Loading Overlay */
+        #overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            display: none;
+        }
+
+        .overlay-spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #4a6cf7;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .overlay-text {
+            margin-top: 20px;
+            color: #4a6cf7;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        /* Info message */
+        .info-message {
+            background: #e8f4fd;
+            color: #31708f;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            text-align: left;
+            border-left: 4px solid #4a6cf7;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 16px 25px;
+            }
+
+            .navbar .logo {
+                font-size: 20px;
+            }
+
+            .navbar .menu a {
+                padding: 9px 18px;
+                font-size: 14px;
+            }
+
+            .form-box {
+                padding: 40px 30px;
+                max-width: 400px;
+            }
+
+            .form-box h2 {
+                font-size: 28px;
+            }
+
+            .circle-1, .circle-2, .circle-3 {
+                opacity: 0.5;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .form-box {
+                padding: 35px 25px;
+                border-radius: 16px;
+                margin: 0 15px;
+            }
+
+            .form-box h2 {
+                font-size: 26px;
+            }
+
+            .navbar .menu {
+                gap: 5px;
+            }
+
+            .navbar .menu a {
+                padding: 8px 14px;
+            }
+
+            .logo-text {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating circles -->
+    <div class="floating-circle circle-1"></div>
+    <div class="floating-circle circle-2"></div>
+    <div class="floating-circle circle-3"></div>
+
+    <!-- Loading Overlay -->
+    <div id="overlay">
+        <div class="overlay-spinner"></div>
+        <div class="overlay-text">Processing...</div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <div class="logo">
+            <div class="logo-text">Bhadasewa</div>
+        </div>
+        <div class="menu">
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <div class="form-box">
+            <h2>Reset Password</h2>
+            <p class="subtitle">Verify your identity to reset password</p>
+
+            <!-- Step Indicator -->
+            <div class="step-indicator">
+                <div class="step active" id="step-1"></div>
+                <div class="step" id="step-2"></div>
+                <div class="step" id="step-3"></div>
+                <div class="step" id="step-4"></div>
+            </div>
+
+            <!-- Step 1: Phone Verification -->
+            <div class="form-step active" id="step1-form">
+                <div class="info-message">
+                    <i class="fas fa-info-circle"></i> Enter your registered phone number to begin the verification process.
+                </div>
+                <div class="input-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" placeholder="Enter your registered phone number" required>
+                    <div class="input-icon"><i class="fas fa-phone"></i></div>
+                    <div class="error-message" id="phone-error"></div>
+                </div>
+                <button type="button" onclick="verifyPhone()">Verify Phone</button>
+                <p>Remember your password? <a href="login.html">Login here</a></p>
+            </div>
+
+            <!-- Step 2: Email Verification -->
+            <div class="form-step" id="step2-form">
+                <div class="info-message">
+                    <i class="fas fa-info-circle"></i> Now enter the email associated with your account.
+                </div>
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="Enter your registered email" required>
+                    <div class="input-icon"><i class="fas fa-envelope"></i></div>
+                    <div class="error-message" id="email-error"></div>
+                </div>
+                <button type="button" onclick="verifyEmail()">Verify Email</button>
+                <button type="button" onclick="goToStep(1)" style="background: #6c757d; margin-top: 10px;">Back</button>
+            </div>
+
+            <!-- Step 3: Name & Province Verification -->
+            <div class="form-step" id="step3-form">
+                <div class="info-message">
+                    <i class="fas fa-info-circle"></i> Enter your full name and select your province for additional verification.
+                </div>
+                <div class="input-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" placeholder="Enter your full name as registered" required>
+                    <div class="input-icon"><i class="fas fa-user"></i></div>
+                    <div class="error-message" id="name-error"></div>
+                </div>
+                <div class="input-group">
+                    <label for="province">Province</label>
+                    <select id="province" required>
+                        <option value="">Select Province</option>
+                        <option value="Koshi">Koshi</option>
+                        <option value="Madhesh">Madhesh</option>
+                        <option value="Bagmati">Bagmati</option>
+                        <option value="Gandaki">Gandaki</option>
+                        <option value="Lumbini">Lumbini</option>
+                        <option value="Karnali">Karnali</option>
+                        <option value="Sudurpaschim">Sudurpaschim</option>
+                    </select>
+                    <div class="error-message" id="province-error"></div>
+                </div>
+                <button type="button" onclick="verifyNameAndProvince()">Verify Information</button>
+                <button type="button" onclick="goToStep(2)" style="background: #6c757d; margin-top: 10px;">Back</button>
+            </div>
+
+            <!-- Step 4: New Password -->
+            <div class="form-step" id="step4-form">
+                <div class="info-message">
+                    <i class="fas fa-info-circle"></i> Identity verified! Now set your new password.
+                </div>
+                <div class="input-group">
+                    <label for="new-password">New Password</label>
+                    <input type="password" id="new-password" placeholder="Enter new password" required>
+                    <div class="input-icon"><i class="fas fa-lock"></i></div>
+                    <div class="password-strength">
+                        <div class="strength-bar">
+                            <div class="strength-fill" id="strength-fill"></div>
+                        </div>
+                        <div class="strength-text" id="strength-text">Password strength: None</div>
+                    </div>
+                    <div class="error-message" id="password-error"></div>
+                </div>
+                <div class="input-group">
+                    <label for="confirm-password">Confirm New Password</label>
+                    <input type="password" id="confirm-password" placeholder="Confirm new password" required>
+                    <div class="input-icon"><i class="fas fa-lock"></i></div>
+                    <div class="error-message" id="confirm-error"></div>
+                </div>
+                <button type="button" onclick="resetPassword()">Reset Password</button>
+                <button type="button" onclick="goToStep(3)" style="background: #6c757d; margin-top: 10px;">Back</button>
+            </div>
+
+            <!-- Success Message -->
+            <div class="form-step" id="success-message">
+                <div style="text-align: center; padding: 20px;">
+                    <i class="fas fa-check-circle" style="font-size: 64px; color: #27ae60; margin-bottom: 20px;"></i>
+                    <h3 style="color: #27ae60; margin-bottom: 15px;">Password Reset Successful!</h3>
+                    <p style="color: #666; margin-bottom: 25px; line-height: 1.6;">
+                        Your password has been successfully reset. You can now login with your new password.
+                    </p>
+                    <a href="login.html" class="form-box button" style="display: inline-block; width: auto; padding: 12px 30px;">
+                        Go to Login
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Current step
+        let currentStep = 1;
+        let userPhone = '';
+        let userEmail = '';
+        let userId = '';
+
+        // Show/hide overlay
+        function showOverlay(show) {
+            document.getElementById('overlay').style.display = show ? 'flex' : 'none';
+        }
+
+        // Show toast message
+        function showToast(message, type = 'error') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `toast toast-${type}`;
+            toast.style.display = 'block';
+            
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+
+        // Hide all error messages
+        function hideAllErrors() {
+            document.querySelectorAll('.error-message').forEach(el => {
+                el.style.display = 'none';
+            });
+        }
+
+        // Show error message
+        function showError(elementId, message) {
+            const errorEl = document.getElementById(elementId);
+            errorEl.textContent = message;
+            errorEl.style.display = 'block';
+        }
+
+        // Update step indicator
+        function updateStepIndicator(step) {
+            document.querySelectorAll('.step').forEach((el, index) => {
+                if (index + 1 <= step) {
+                    el.classList.add('active');
+                } else {
+                    el.classList.remove('active');
+                }
+            });
+        }
+
+        // Go to specific step
+        function goToStep(step) {
+            // Hide current step
+            document.querySelectorAll('.form-step').forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            // Show new step
+            document.getElementById(`step${step}-form`).classList.add('active');
+            
+            // Update step indicator
+            updateStepIndicator(step);
+            currentStep = step;
+        }
+
+        // Verify phone number
+        function verifyPhone() {
+            const phone = document.getElementById('phone').value.trim();
+            const phoneError = document.getElementById('phone-error');
+            
+            // Hide previous errors
+            phoneError.style.display = 'none';
+            
+            // Validate phone
+            if (!phone) {
+                showError('phone-error', 'Please enter your phone number');
+                return;
+            }
+            
+            // Basic phone validation (adjust for your country)
+            if (!/^[0-9]{10}$/.test(phone)) {
+                showError('phone-error', 'Please enter a valid 10-digit phone number');
+                return;
+            }
+            
+            showOverlay(true);
+            
+            // Check if phone exists in database
+            fetch('/RentalApp/checkPhone', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ phone: phone })
+            })
+            .then(response => {
+                console.log('Response status:', response.status);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                return response.text();
+            })
+            .then(text => {
+                console.log('Response text:', text);
+                let data;
+                try {
+                    data = JSON.parse(text);
+                } catch (e) {
+                    console.error('JSON parse error:', e);
+                    throw new Error('Invalid server response');
+                }
+                
+                showOverlay(false);
+                
+                if (data.exists) {
+                    // Phone exists, save and go to next step
+                    userPhone = phone;
+                    goToStep(2);
+                } else {
+                    // Phone doesn't exist
+                    showError('phone-error', 'This phone number is not registered. Please check and try again.');
+                }
+            })
+            .catch(error => {
+                showOverlay(false);
+                console.error('Error:', error);
+                
+                if (error.name === 'TypeError' && error.message.includes('Failed to fetch')) {
+                    showError('phone-error', 'Cannot connect to server. Please check if server is running.');
+                } else {
+                    showError('phone-error', 'Network error. Please try again.');
+                }
+            });
+        }
+
+        // Verify email
+        function verifyEmail() {
+            const email = document.getElementById('email').value.trim();
+            const emailError = document.getElementById('email-error');
+            
+            // Hide previous errors
+            emailError.style.display = 'none';
+            
+            // Validate email
+            if (!email) {
+                showError('email-error', 'Please enter your email address');
+                return;
+            }
+            
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                showError('email-error', 'Please enter a valid email address');
+                return;
+            }
+            
+            showOverlay(true);
+            
+            // Check if email exists and matches phone
+            fetch('/RentalApp/verifyEmailWithPhone', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ 
+                    phone: userPhone,
+                    email: email 
+                })
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                return response.text();
+            })
+            .then(text => {
+                let data;
+                try {
+                    data = JSON.parse(text);
+                } catch (e) {
+                    console.error('JSON parse error:', e);
+                    throw new Error('Invalid server response');
+                }
+                
+                showOverlay(false);
+                
+                if (data.verified) {
+                    // Email verified and matches phone, save and go to next step
+                    userEmail = email;
+                    userId = data.userId;
+                    goToStep(3);
+                } else {
+                    // Email doesn't match
+                    if (data.message === 'email_not_found') {
+                        showError('email-error', 'This email is not registered.');
+                    } else if (data.message === 'phone_email_mismatch') {
+                        showError('email-error', 'Email does not match the phone number. Please try again.');
+                    } else {
+                        showError('email-error', 'Verification failed. Please try again.');
+                    }
+                }
+            })
+            .catch(error => {
+                showOverlay(false);
+                console.error('Error:', error);
+                showError('email-error', 'Network error. Please try again.');
+            });
+        }
+
+        // Verify name and province
+        function verifyNameAndProvince() {
+            const name = document.getElementById('name').value.trim();
+            const province = document.getElementById('province').value;
+            
+            // Hide previous errors
+            hideAllErrors();
+            
+            // Validate inputs
+            let isValid = true;
+            
+            if (!name) {
+                showError('name-error', 'Please enter your full name');
+                isValid = false;
+            }
+            
+            if (!province) {
+                showError('province-error', 'Please select your province');
+                isValid = false;
+            }
+            
+            if (!isValid) return;
+            
+            showOverlay(true);
+            
+            // Verify name and province
+            fetch('/RentalApp/verifyNameAndProvince', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    phone: userPhone,
+                    email: userEmail,
+                    name: name,
+                    province: province
+                })
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                return response.text();
+            })
+            .then(text => {
+                let data;
+                try {
+                    data = JSON.parse(text);
+                } catch (e) {
+                    console.error('JSON parse error:', e);
+                    throw new Error('Invalid server response');
+                }
+                
+                showOverlay(false);
+                
+                if (data.verified) {
+                    // All information verified, go to password reset step
+                    goToStep(4);
+                } else {
+                    // Information doesn't match
+                    if (data.message === 'name_mismatch') {
+                        showError('name-error', 'Name does not match our records');
+                    } else if (data.message === 'province_mismatch') {
+                        showError('province-error', 'Province does not match our records');
+                    } else {
+                        showError('name-error', 'Information does not match. Please try again.');
+                    }
+                }
+            })
+            .catch(error => {
+                showOverlay(false);
+                console.error('Error:', error);
+                showToast('Network error. Please try again.', 'error');
+            });
+        }
+
+        // Password strength checker
+        document.getElementById('new-password').addEventListener('input', function() {
+            const password = this.value;
+            const strengthFill = document.getElementById('strength-fill');
+            const strengthText = document.getElementById('strength-text');
+            
+            // Reset
+            strengthFill.className = 'strength-fill';
+            
+            if (!password) {
+                strengthText.textContent = 'Password strength: None';
+                return;
+            }
+            
+            // Check strength
+            let strength = 0;
+            
+            // Length check
+            if (password.length >= 8) strength++;
+            
+            // Lowercase check
+            if (/[a-z]/.test(password)) strength++;
+            
+            // Uppercase check
+            if (/[A-Z]/.test(password)) strength++;
+            
+            // Number check
+            if (/[0-9]/.test(password)) strength++;
+            
+            // Special character check
+            if (/[^A-Za-z0-9]/.test(password)) strength++;
+            
+            // Update strength indicator
+            if (strength <= 2) {
+                strengthFill.className = 'strength-fill weak';
+                strengthText.textContent = 'Password strength: Weak';
+            } else if (strength <= 4) {
+                strengthFill.className = 'strength-fill medium';
+                strengthText.textContent = 'Password strength: Medium';
+            } else {
+                strengthFill.className = 'strength-fill strong';
+                strengthText.textContent = 'Password strength: Strong';
+            }
+        });
+
+        // Reset password
+        function resetPassword() {
+            const newPassword = document.getElementById('new-password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            
+            // Hide previous errors
+            hideAllErrors();
+            
+            // Validate inputs
+            let isValid = true;
+            
+            if (!newPassword) {
+                showError('password-error', 'Please enter a new password');
+                isValid = false;
+            } else if (newPassword.length < 8) {
+                showError('password-error', 'Password must be at least 8 characters long');
+                isValid = false;
+            }
+            
+            if (!confirmPassword) {
+                showError('confirm-error', 'Please confirm your password');
+                isValid = false;
+            } else if (newPassword !== confirmPassword) {
+                showError('confirm-error', 'Passwords do not match');
+                isValid = false;
+            }
+            
+            if (!isValid) return;
+            
+            showOverlay(true);
+            
+            // Send password reset request
+            fetch('/RentalApp/resetPassword', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    phone: userPhone,
+                    email: userEmail,
+                    newPassword: newPassword
+                })
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                return response.text();
+            })
+            .then(text => {
+                let data;
+                try {
+                    data = JSON.parse(text);
+                } catch (e) {
+                    console.error('JSON parse error:', e);
+                    throw new Error('Invalid server response');
+                }
+                
+                showOverlay(false);
+                
+                if (data.success) {
+                    // Show success message
+                    document.querySelectorAll('.form-step').forEach(el => {
+                        el.classList.remove('active');
+                    });
+                    document.getElementById('success-message').classList.add('active');
+                    
+                    // Update step indicator
+                    updateStepIndicator(4);
+                } else {
+                    showToast('Failed to reset password. Please try again.', 'error');
+                }
+            })
+            .catch(error => {
+                showOverlay(false);
+                console.error('Error:', error);
+                showToast('Network error. Please try again.', 'error');
+            });
+        }
+
+        // Enter key support
+        document.addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                if (currentStep === 1) {
+                    verifyPhone();
+                } else if (currentStep === 2) {
+                    verifyEmail();
+                } else if (currentStep === 3) {
+                    verifyNameAndProvince();
+                } else if (currentStep === 4) {
+                    resetPassword();
+                }
+            }
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set focus to phone input
+            document.getElementById('phone').focus();
+        });
+        
+     // Add this function to your script
+        function testAllConnections() {
+            console.log('=== Testing All Connections ===');
+            console.log('Current URL:', window.location.href);
+            console.log('App Context:', '/RentalApp');
+            
+            const testEndpoints = [
+                '/RentalApp/testConnection',
+                '/RentalApp/checkPhone',
+                '/RentalApp/verifyEmailWithPhone',
+                '/RentalApp/verifyNameAndProvince',
+                '/RentalApp/resetPassword'
+            ];
+            
+            // Test GET endpoints
+            fetch('/RentalApp/testConnection', {
+                method: 'GET'
+            })
+            .then(response => {
+                console.log('GET /RentalApp/testConnection:', response.status, response.statusText);
+                if (response.ok) return response.text();
+                return 'Failed';
+            })
+            .then(text => {
+                console.log('Response:', text);
+            })
+            .catch(error => {
+                console.error('GET Test failed:', error.message);
+            });
+            
+            // Test POST endpoints with dummy data
+            const testData = {
+                phone: '9800000000',
+                email: 'test@example.com',
+                name: 'Test User',
+                province: 'Bagmati',
+                newPassword: 'Test123!'
+            };
+            
+            testEndpoints.forEach(endpoint => {
+                if (endpoint !== '/RentalApp/testConnection') {
+                    fetch(endpoint, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(testData)
+                    })
+                    .then(response => {
+                        console.log(`${endpoint}:`, response.status, response.statusText);
+                    })
+                    .catch(error => {
+                        console.error(`${endpoint} FAILED:`, error.message);
+                    });
+                }
+            });
+        }
+
+        // Call this on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Page loaded - testing connections...');
+            testAllConnections();
+            
+            // Also add a debug button to navbar temporarily
+            const menu = document.querySelector('.navbar .menu');
+            if (menu) {
+                const debugBtn = document.createElement('a');
+                debugBtn.href = '#';
+                //debugBtn.innerHTML = '<i class="fas fa-bug"></i> Debug';
+                //debugBtn.style.background = '#6c757d';
+                //debugBtn.style.color = 'white';
+                debugBtn.onclick = function(e) {
+                    e.preventDefault();
+                    testAllConnections();
+                    alert('Check browser console (F12) for debug info');
+                };
+                menu.appendChild(debugBtn);
+            }
+        });
+    </script>
+</body>
+</html>
